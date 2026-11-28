@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Datasets | MAILGUARD AI{% endblock %}
+{% block page_heading %}Dataset management{% endblock %}
+{% block content %}
+<div class="page-intro"><h2>Manage your email dataset</h2><p>Upload a labelled CSV file to train the machine-learning classifier.</p></div>
+<div class="stats-grid compact">
+  <article class="stat-card"><div class="stat-icon blue">▤</div><div><span>Dataset file</span><strong>{{ summary.filename }}</strong><small>Current upload status</small></div></article>
+  <article class="stat-card"><div class="stat-icon green">#</div><div><span>Total records</span><strong>{{ summary.rows }}</strong><small>Rows read from CSV</small></div></article>
+  <article class="stat-card"><div class="stat-icon pink">⚑</div><div><span>Spam</span><strong>{{ summary.spam }}</strong><small>Labelled spam examples</small></div></article>
+  <article class="stat-card"><div class="stat-icon purple">✓</div><div><span>Ham / safe</span><strong>{{ summary.ham }}</strong><small>Labelled safe examples</small></div></article>
+</div>
+<div class="panel upload-panel">
+  <div class="section-title"><span class="title-icon">↑</span><div><h3>Upload training dataset</h3><p>CSV format required</p></div></div>
+  <form method="POST" enctype="multipart/form-data">
+    <label for="dataset">Choose CSV file</label><input class="file-input" type="file" id="dataset" name="dataset" accept=".csv" required>
+    <p class="help-text">Required column names: <code>text</code> and <code>label</code>. Labels: <code>spam</code> and <code>ham</code>.</p>
+    <button class="button primary" type="submit">Upload dataset</button>
+  </form>
+  <div class="notice"><strong>Important:</strong> Upload a dataset you are permitted to use. A larger, balanced and correctly labelled dataset is needed for meaningful model evaluation.</div>
+</div>
+<div class="panel"><h3>Training the model</h3><p class="muted">After uploading the dataset, open the VS Code terminal and run:</p><pre>python ml/train_model.py</pre><p class="muted">The trained model will be saved as <code>models/spam_model.joblib</code>.</p></div>
+{% endblock %}

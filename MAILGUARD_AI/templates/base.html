@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MAILGUARD AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">✉</span>
+      <span><strong>MAILGUARD AI</strong><small>Spam Email Detection</small></span>
+    </a>
+    <nav class="nav-menu">
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">⌂ <span>Dashboard</span></a>
+      <a class="{{ 'active' if request.endpoint == 'scanner' else '' }}" href="{{ url_for('scanner') }}">⌕ <span>Scan Email</span></a>
+      <a class="{{ 'active' if request.endpoint == 'datasets' else '' }}" href="{{ url_for('datasets') }}">▤ <span>Datasets</span></a>
+      <a class="{{ 'active' if request.endpoint == 'analytics' else '' }}" href="{{ url_for('analytics') }}">▥ <span>Analytics</span></a>
+      <a class="{{ 'active' if request.endpoint == 'history' else '' }}" href="{{ url_for('history') }}">◷ <span>Scan History</span></a>
+      <a class="{{ 'active' if request.endpoint == 'about' else '' }}" href="{{ url_for('about') }}">ⓘ <span>About</span></a>
+      <a class="{{ 'active' if request.endpoint == 'settings' else '' }}" href="{{ url_for('settings') }}">⚙ <span>Settings</span></a>
+    </nav>
+    <div class="sidebar-safety"><span class="safety-icon">✓</span><strong>Stay Safe, Stay Secure</strong><small>Protected by AI</small></div>
+    <div class="sidebar-bottom">MAILGUARD AI <span>Prototype v1.0</span></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <div><span class="eyebrow">ADVANCED EMAIL SECURITY</span><h1>{% block page_heading %}Security overview{% endblock %}</h1></div>
+      <div class="topbar-right"><span class="status-dot"></span><span>System ready</span><div class="avatar">MG</div></div>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <section class="page-content">{% block content %}{% endblock %}</section>
+    <footer class="footer">© 2026 MAILGUARD AI · Email security research prototype</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

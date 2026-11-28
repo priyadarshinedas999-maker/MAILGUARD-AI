@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Scan Email | MAILGUARD AI{% endblock %}
+{% block page_heading %}AI email scanner{% endblock %}
+{% block content %}
+<div class="page-intro"><h2>Check an email for threats</h2><p>Paste the message body below. The scanner returns a classification and a risk estimate.</p></div>
+<div class="scanner-layout">
+  <section class="panel">
+    <div class="section-title"><span class="title-icon">✉</span><div><h3>Email content</h3><p>Message body only · maximum 20,000 characters</p></div></div>
+    <form id="scannerForm">
+      <label for="emailText">Paste email message</label>
+      <textarea id="emailText" class="large-textarea" placeholder="Example: Congratulations! You have won a prize. Click here to claim..." required></textarea>
+      <div class="character-row"><span id="charCount">0 characters</span><span>Do not include private credentials</span></div>
+      <div class="form-actions"><button class="button primary" type="submit" id="scanButton">⌕ Analyse email</button><button class="button secondary" type="reset">Clear</button></div>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="section-title"><span class="title-icon">✧</span><div><h3>Analysis report</h3><p>Prediction details</p></div></div>
+    <div id="scannerResult" class="scanner-result empty-result" aria-live="polite"><div class="empty-shield">?</div><strong>Waiting for email</strong><p>Your detection report will be displayed here.</p></div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>{% endblock %}

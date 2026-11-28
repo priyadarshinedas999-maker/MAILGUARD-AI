@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}History | MAILGUARD AI{% endblock %}
+{% block page_heading %}Scan history{% endblock %}
+{% block content %}
+<div class="page-intro"><h2>Recent email scans</h2><p>Recent scan records stored on this computer.</p></div>
+<div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Date and time</th><th>Result</th><th>Threat score</th><th>Email preview</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.timestamp }}</td><td><span class="pill {{ 'danger' if row.label == 'Spam' else 'success' }}">{{ row.label }}</span></td><td>{{ row.score }}%</td><td class="preview-cell">{{ row.preview }}</td></tr>
+{% else %}<tr><td colspan="4" class="empty-cell">No scan history yet. Run your first email scan.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

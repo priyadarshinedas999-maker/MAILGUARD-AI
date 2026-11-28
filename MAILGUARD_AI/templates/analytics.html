@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Analytics | MAILGUARD AI{% endblock %}
+{% block page_heading %}Detection analytics{% endblock %}
+{% block content %}
+<div class="page-intro"><h2>Scan activity</h2><p>Summary of scans performed in this local project.</p></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-icon blue">⌕</div><div><span>Total scans</span><strong>{{ total }}</strong><small>Saved scan records</small></div></article>
+  <article class="stat-card"><div class="stat-icon pink">⚑</div><div><span>Spam results</span><strong>{{ spam }}</strong><small>Classified as spam</small></div></article>
+  <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Not spam results</span><strong>{{ safe }}</strong><small>Classified as not spam</small></div></article>
+</div>
+<div class="panel chart-panel"><h3>Scan distribution</h3>
+  <div class="bar-row"><span>Spam</span><div class="bar-track"><div class="bar spam-bar" style="width: {{ (spam / total * 100) if total else 0 }}%"></div></div><strong>{{ spam }}</strong></div>
+  <div class="bar-row"><span>Not Spam</span><div class="bar-track"><div class="bar safe-bar" style="width: {{ (safe / total * 100) if total else 0 }}%"></div></div><strong>{{ safe }}</strong></div>
+  {% if not total %}<p class="muted">No scans yet. Scan a sample email to start building analytics.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | MAILGUARD AI{% endblock %}
+{% block page_heading %}Dashboard overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h2>Good to see you 👋</h2><p>Monitor email threats and protect your inbox with intelligent analysis.</p></div><a class="button primary" href="{{ url_for('scanner') }}">＋ New email scan</a></div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-icon blue">✉</div><div><span>Detection accuracy</span><strong>Model pending</strong><small>Train with your labelled dataset</small></div></article>
+  <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Dataset records</span><strong>{{ summary.rows }}</strong><small>Uploaded training rows</small></div></article>
+  <article class="stat-card"><div class="stat-icon pink">⚑</div><div><span>Spam examples</span><strong>{{ summary.spam }}</strong><small>In uploaded dataset</small></div></article>
+  <article class="stat-card"><div class="stat-icon purple">◷</div><div><span>Safe examples</span><strong>{{ summary.ham }}</strong><small>In uploaded dataset</small></div></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel scanner-preview">
+    <div class="panel-heading"><div><span class="mini-label">AI POWERED ANALYSIS</span><h2>AI Email <em>Threat Scanner</em></h2><p>Paste an email message and inspect its potential risk.</p></div><div class="hero-art">✉<span>✓</span></div></div>
+    <form id="quickScanForm">
+      <label for="quickEmail">Email message</label>
+      <textarea id="quickEmail" placeholder="Paste or type the email content you want to check..." required></textarea>
+      <div class="form-actions"><button class="button primary" type="submit">⌕ Scan email</button><button class="button secondary" type="reset">Clear</button><a class="text-link" href="{{ url_for('scanner') }}">Advanced scanner →</a></div>
+    </form>
+    <div id="quickResult" class="result-box hidden" aria-live="polite"></div>
+  </section>
+  <section class="panel result-panel">
+    <div class="section-title"><span class="title-icon">▥</span><div><h3>Scan result</h3><p>Results appear after scanning</p></div></div>
+    <div class="empty-result"><div class="empty-shield">✓</div><strong>Ready to analyse</strong><p>Your scan result will appear here.</p></div>
+    <div class="privacy-note"><span>🔒</span><div><strong>Your privacy matters</strong><small>Use sample or anonymised emails. Avoid entering personal information.</small></div></div>
+  </section>
+</div>
+<div class="feature-grid">
+  <article class="feature-card"><span>⚡</span><div><strong>Fast analysis</strong><small>Get a result from the current detection engine.</small></div></article>
+  <article class="feature-card"><span>🛡</span><div><strong>Machine learning ready</strong><small>Train a text classifier using a labelled CSV dataset.</small></div></article>
+  <article class="feature-card"><span>🔐</span><div><strong>Privacy first</strong><small>Prototype scans are stored locally in your project.</small></div></article>
+</div>
+{% endblock %}
